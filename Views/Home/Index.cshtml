@@ -1,0 +1,101 @@
+﻿<div>
+    <input id="btnAdd" type="button" class="btn btn-primary" value="Add Product" data-toggle="modal" data-target="#modalAdd"/>
+    <input id="btn" type="button" class="btn btn-success" value="Get All Product" />
+    <input id="btnClear" type="button" class="btn btn-warning" value="Clear Product" />
+    <input id="btnLogout" type="button" class="btn btn-danger" value="Logout" />
+    <ul id="products" />
+</div>
+
+<div class="col-lg-3">
+    <h2>Search by ID</h2>
+    <input type="text" class="form-control" id="prodID" />
+    <input type="button" class="btn btn-primary" value="Search" onclick="getByID();" />
+    <p id="product" />
+</div>
+
+<div id="modalAdd" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Detail Product</h4>
+            </div>
+            <div class="modal-body">
+                <form id="addProductForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" class="form-control" id="productName">
+                    </div>
+                    <div class="form-group">
+                        <label for="cat">Category:</label>
+                        <input type="text" class="form-control" id="productCategory">
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Price:</label>
+                        <input type="number" class="form-control" id="productPrice">
+                    </div>
+                    <div class="form-group">
+                        <label for="photo">Photo:</label>
+                        <input type="file" class="form-control" id="productPhoto">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalUpdate" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Update Product</h4>
+            </div>
+            <div class="modal-body" id="updateData">
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalDetail" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Detail Product</h4>
+            </div>
+            <div class="modal-body">
+                <div id="detailData"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="~/Scripts/Auth.js"></script>
+
+<script src="~/Scripts/productScript.js"></script>
+<script>
+    $(document).ready(function () {
+        var status = localStorage.getItem('loginStatus');
+        localStorage.removeItem('loginStatus');
+
+        if (status === 'success') {
+            loginAlert();
+        }
+    });
+</script>
